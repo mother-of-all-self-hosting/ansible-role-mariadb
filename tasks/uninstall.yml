@@ -69,6 +69,7 @@
               {{ mariadb_container_network }}
           register: mariadb_network_deletion_result
           changed_when: mariadb_container_network in mariadb_network_deletion_result.stdout
+          failed_when: mariadb_network_deletion_result.rc != 0 and 'not found' not in mariadb_network_deletion_result.stderr
 
 - name: Check existence of MariaDB local data path
   ansible.builtin.stat:
