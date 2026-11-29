@@ -59,7 +59,7 @@
           community.docker.docker_network:
             name: "{{ mariadb_container_network }}"
             state: absent
-          register: mariadb_network_deletion_result
+          register: mariadb_network_deletion_result_ansible_module
 
         - name: Ensure MariaDB container network does not exist via ansible.builtin.command
           when: devture_systemd_docker_base_container_network_creation_method == 'command'
@@ -67,9 +67,9 @@
             cmd: >-
               {{ devture_systemd_docker_base_host_command_docker }} network rm
               {{ mariadb_container_network }}
-          register: mariadb_network_deletion_result
-          changed_when: mariadb_container_network in mariadb_network_deletion_result.stdout
-          failed_when: mariadb_network_deletion_result.rc != 0 and 'not found' not in mariadb_network_deletion_result.stderr
+          register: mariadb_network_deletion_result_command
+          changed_when: mariadb_container_network in mariadb_network_deletion_result_command.stdout
+          failed_when: mariadb_network_deletion_result_command.rc != 0 and 'not found' not in mariadb_network_deletion_result_command.stderr
 
 - name: Check existence of MariaDB local data path
   ansible.builtin.stat:
