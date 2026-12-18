@@ -138,6 +138,9 @@
         - always
   when: "mariadb_managed_databases | length > 0"
 
+- name: Determine whether MariaDB container is stale
+  ansible.builtin.include_tasks: "{{ role_path }}/tasks/util/determine_container_staleness.yml"
+
 - name: Determine whether MariaDB needs a restart
   ansible.builtin.set_fact:
     mariadb_restart_necessary: >-
@@ -148,4 +151,5 @@
         or mariadb_network_creation_result_ansible_module.changed | default(false)
         or mariadb_network_creation_result_command.changed | default(false)
         or mariadb_systemd_service_result.changed | default(false)
+        or mariadb_container_stale | bool
       }}
