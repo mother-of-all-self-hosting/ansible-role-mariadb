@@ -11,6 +11,13 @@
       "matchPackageNames": ["/mariadb/"],
       "matchUpdateTypes": ["major", "minor"],
       "enabled": false
+    },
+    {
+      "description": "Keep Ansible Core 2.21 secret redaction for the managed database module",
+      "matchManagers": ["pip_requirements"],
+      "matchPackageNames": ["ansible"],
+      "matchFileNames": ["molecule/requirements.txt"],
+      "allowedVersions": "<15"
     }
   ],
   "customManagers": [
